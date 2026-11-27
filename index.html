@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>¡Noticia de Último Minuto! - Cumpleaños de Ethan Karev</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE (PALETA Y ESTÉTICA 31 MINUTOS)
+       ========================================================================== */
+    :root {
+      --bg-warm: #F5E6C8;
+      --studio-yellow: #F7D117;
+      --studio-red: #D9232E;
+      --studio-blue: #1C4E80;
+      --studio-teal: #2A8C82;
+      --desk-orange: #E86A17;
+      --desk-brown: #8C4A27;
+      --ink-black: #1A1A1A;
+      --felt-shadow: rgba(0, 0, 0, 0.28);
+      --font-main: 'Arial Black', 'Impact', system-ui, -apple-system, sans-serif;
+      --font-body: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-body);
+    }
+
+    /* Contenedor vertical 9:16 optimizado para celular */
+    #tv-frame {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 56.25vh; /* Proporción 9:16 en pantallas anchas */
+      background-color: var(--bg-warm);
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+      border: 4px solid #222;
+      container-type: inline-size;
+    }
+
+    /* Textura sutil de grano / cartón y líneas de TV antigua */
+    .tv-scanlines {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%),
+        radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.25) 100%);
+      background-size: 100% 4px, 100% 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* ==========================================================================
+       1. PANTALLA INICIAL: BARRA DE COLORES DE TV + NOTICIA DE ÚLTIMO MINUTO
+       ========================================================================== */
+    #intro-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #intro-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    .color-bars-top {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 68%;
+      width: 100%;
+    }
+
+    .bar-1 { background: #E0E0E0; }
+    .bar-2 { background: #F7D117; }
+    .bar-3 { background: #00AEC6; }
+    .bar-4 { background: #2ECC71; }
+    .bar-5 { background: #9B59B6; }
+    .bar-6 { background: #D9232E; }
+    .bar-7 { background: #1C4E80; }
+
+    .color-bars-mid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      height: 8%;
+      width: 100%;
+    }
+
+    .color-bars-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 2fr 2fr;
+      height: 24%;
+      width: 100%;
+    }
+
+    .intro-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .breaking-banner {
+      background: var(--studio-red);
+      color: #FFF;
+      border: 4px solid #FFF;
+      padding: 18px 20px;
+      box-shadow: 0 10px 0 var(--ink-black), 0 15px 25px rgba(0,0,0,0.6);
+      transform: rotate(-2deg);
+      animation: blinkAlert 1s infinite alternate;
+    }
+
+    .breaking-banner h1 {
+      font-family: var(--font-main);
+      font-size: clamp(1.7rem, 7.5vw, 2.4rem);
+      line-height: 1.1;
+      letter-spacing: 1px;
+      text-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .tap-hint {
+      margin-top: 24px;
+      background: var(--studio-yellow);
+      color: var(--ink-black);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 3px solid var(--ink-black);
+      box-shadow: 0 4px 0 var(--ink-black);
+      animation: pulseHint 1.4s infinite alternate;
+    }
+
+    @keyframes blinkAlert {
+      0% { transform: rotate(-2deg) scale(0.98); background-color: #D9232E; }
+      100% { transform: rotate(-1deg) scale(1.03); background-color: #FF2E3B; }
+    }
+
+    @keyframes pulseHint {
+      from { transform: translateY(0); }
+      to { transform: translateY(-4px); }
+    }
+
+    /* ==========================================================================
+       2. LETRERO SUPERIOR FIJO (TODAVÍA MÁS GRANDE Y PROTAGÓNICO)
+       ========================================================================== */
+    #event-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 96px; /* Más alto y robusto */
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #D9232E,
+        #D9232E 14px,
+        #B81620 14px,
+        #B81620 28px
+      );
+      border-bottom: 5px solid var(--ink-black);
+      box-shadow: 0 5px 0 var(--studio-yellow), 0 10px 0 var(--ink-black);
+      transform: translateY(-140%);
+      transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+    }
+
+    #event-banner.show {
+      transform: translateY(0);
+    }
+
+    .banner-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.02;
+    }
+
+    .banner-name {
+      font-family: var(--font-main);
+      font-size: clamp(1.38rem, 6.8cqw, 1.85rem);
+      color: #FFF;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      text-shadow: 3px 3px 0 var(--ink-black), -1px -1px 0 var(--ink-black);
+    }
+
+    .banner-subline {
+      font-family: var(--font-main);
+      font-size: clamp(0.88rem, 4.1cqw, 1.12rem);
+      color: var(--studio-yellow);
+      letter-spacing: 1.2px;
+      text-shadow: 2px 2px 0 var(--ink-black);
+      margin-top: 2px;
+    }
+
+    .banner-badge-7 {
+      background: var(--studio-yellow);
+      color: var(--ink-black);
+      font-family: var(--font-main);
+      font-size: clamp(1.42rem, 6.8cqw, 1.85rem);
+      padding: 6px 11px;
+      border: 3.5px solid var(--ink-black);
+      border-radius: 11px;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      transform: rotate(-4deg);
+      animation: badgePop 1.2s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+
+    .banner-star {
+      color: var(--studio-yellow);
+      font-size: 1.45rem;
+      text-shadow: 2px 2px 0 var(--ink-black);
+      animation: starSpin 3s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes badgePop {
+      from { transform: rotate(-4deg) scale(0.96); }
+      to { transform: rotate(2deg) scale(1.06); }
+    }
+
+    @keyframes starSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* ==========================================================================
+       3. ESCENOGRAFÍA DEL ESTUDIO DE NOTICIAS (CARTÓN Y FIELTRO)
+       ========================================================================== */
+    #studio-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #F9E8B2 0%, #F2D184 55%, #D9A756 100%);
+      overflow: hidden;
+    }
+
+    /* Fondo de ciudad de cartón recortado */
+    .city-skyline {
+      position: absolute;
+      bottom: 34.5%;
+      left: 0;
+      width: 100%;
+      height: 41%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 4px;
+      z-index: 2;
+    }
+
+    .building {
+      position: relative;
+      border: 3px solid var(--ink-black);
+      border-bottom: none;
+      box-shadow: inset -6px 0 0 rgba(0,0,0,0.18), 4px 0 8px rgba(0,0,0,0.15);
+    }
+
+    .b-1 { width: 16%; height: 65%; background: var(--studio-blue); border-radius: 3px 3px 0 0; }
+    .b-2 { width: 20%; height: 88%; background: var(--studio-teal); border-radius: 2px 6px 0 0; }
+    .b-3 { width: 18%; height: 55%; background: var(--desk-orange); }
+    .b-4 { width: 22%; height: 95%; background: #C0392B; border-radius: 4px 2px 0 0; }
+    .b-5 { width: 17%; height: 70%; background: #2980B9; }
+
+    .building::after {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 18%;
+      width: 64%;
+      height: 70%;
+      background-image: radial-gradient(var(--studio-yellow) 35%, transparent 40%);
+      background-size: 16px 20px;
+      opacity: 0.85;
+    }
+
+    /* Ventanal del estudio y marco */
+    .studio-wall-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65.5%;
+      border-bottom: 10px solid var(--studio-red);
+      box-shadow: inset 0 0 30px rgba(139, 90, 43, 0.25);
+      z-index: 3;
+    }
+
+    .window-pillar-left, .window-pillar-right {
+      position: absolute;
+      top: 0;
+      width: 14px;
+      height: 100%;
+      background: #4A3B32;
+      border-left: 2px solid var(--ink-black);
+      border-right: 2px solid var(--ink-black);
+      z-index: 4;
+    }
+    .window-pillar-left { left: 12%; }
+    .window-pillar-right { right: 12%; }
+
+    /* Cartel luminoso "AL AIRE" debidamente espaciado */
+    .al-aire-sign {
+      position: absolute;
+      top: 166px;
+      right: 12px;
+      background: var(--studio-red);
+      color: #FFF;
+      font-family: var(--font-main);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 4px;
+      box-shadow: 0 0 12px rgba(217, 35, 46, 0.8);
+      z-index: 10;
+      animation: liveGlow 1.1s infinite alternate;
+    }
+
+    @keyframes liveGlow {
+      from { opacity: 0.85; box-shadow: 0 0 4px #D9232E; }
+      to { opacity: 1; box-shadow: 0 0 16px #FF4D5A; }
+    }
+
+    /* ==========================================================================
+       4. HUD SUPERIOR DEL NOTICIERO (LOGO 31 MINUTOS MÁS GRANDE + EN VIVO)
+       ========================================================================== */
+    .news-hud-top {
+      position: absolute;
+      top: 110px; /* Debajo del letrero superior de 96px + sombra */
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 45;
+      pointer-events: none;
+    }
+
+    .logo-31-box {
+      background: var(--studio-yellow);
+      border: 3.5px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 5px 9px;
+      box-shadow: 4px 4px 0 var(--ink-black);
+      width: 94px; /* Agrandado de 74px a 94px */
+      transform: rotate(-2deg);
+    }
+
+    .live-badge-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--studio-red);
+      color: #FFF;
+      font-family: var(--font-main);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      background: #FFF;
+      border-radius: 50%;
+      animation: blinkDot 0.7s infinite alternate;
+    }
+
+    @keyframes blinkDot {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    .clock-pill {
+      background: var(--ink-black);
+      color: var(--studio-yellow);
+      font-family: monospace;
+      font-weight: bold;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1.5px solid #FFF;
+    }
+
+    /* ==========================================================================
+       5. PERSONAJES (TÍTERES SVG DE FIELTRO Y CALCETÍN)
+       ========================================================================== */
+    .puppets-stage {
+      position: absolute;
+      bottom: 26%;
+      left: 0;
+      width: 100%;
+      height: 49%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* --- TULIO TRIVIÑO (CONDUCTOR CENTRAL) --- */
+    #tulio-wrapper {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 184px;
+      height: 240px;
+      transform: translateX(-50%) translateY(110%);
+      z-index: 18;
+      filter: drop-shadow(0 6px 6px var(--felt-shadow));
+    }
+
+    #tulio-wrapper.enter {
+      animation: tulioBounceIn 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    #tulio-wrapper.idle {
+      transform: translateX(-50%) translateY(0);
+      animation: tulioBob 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes tulioBounceIn {
+      0% { transform: translateX(-50%) translateY(110%) scale(0.8); }
+      60% { transform: translateX(-50%) translateY(-14px) scale(1.04); }
+      80% { transform: translateX(-50%) translateY(5px) scale(0.98); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @keyframes tulioBob {
+      0% { transform: translateX(-50%) translateY(0) rotate(-1deg); }
+      100% { transform: translateX(-50%) translateY(-5px) rotate(1.5deg); }
+    }
+
+    .talking #tulio-jaw {
+      animation: puppetTalk 0.4s infinite alternate;
+      transform-origin: 100px 92px;
+    }
+
+    @keyframes puppetTalk {
+      0% { transform: translateY(0) scaleY(1); }
+      100% { transform: translateY(7px) scaleY(1.22); }
+    }
+
+    /* --- JUAN CARLOS BODOQUE (REPORTERO ESTRELLA) --- */
+    #bodoque-wrapper {
+      position: absolute;
+      bottom: -10px;
+      left: -175px;
+      width: 146px;
+      height: 240px;
+      z-index: 20;
+      filter: drop-shadow(4px 6px 6px var(--felt-shadow));
+    }
+
+    #bodoque-wrapper.run-in {
+      animation: bodoqueRunIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #bodoque-wrapper.shiver {
+      left: 2px;
+      animation: bodoqueShiver 0.32s infinite alternate;
+    }
+
+    @keyframes bodoqueRunIn {
+      0% { left: -175px; transform: rotate(-14deg) translateY(10px); }
+      30% { transform: rotate(8deg) translateY(-12px); }
+      60% { transform: rotate(-6deg) translateY(4px); }
+      85% { left: 10px; transform: rotate(4deg) translateY(-4px); }
+      100% { left: 2px; transform: rotate(0deg) translateY(0); }
+    }
+
+    @keyframes bodoqueShiver {
+      0% { transform: translate(-1.5px, 0) rotate(-1.5deg); }
+      100% { transform: translate(1.5px, -2px) rotate(1.5deg); }
+    }
+
+    .bodoque-talking #bodoque-jaw {
+      animation: puppetTalk 0.38s infinite alternate;
+      transform-origin: 80px 135px;
+    }
+
+    /* --- JUANÍN JUAN HARRY (PRODUCTOR CON AUDÍFONOS Y DIÁLOGO) --- */
+    #juanin-wrapper {
+      position: absolute;
+      bottom: -14px;
+      right: -140px;
+      width: 130px;
+      height: 180px;
+      z-index: 21;
+      filter: drop-shadow(-3px 5px 5px var(--felt-shadow));
+      transition: right 1.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #juanin-wrapper.peek {
+      right: 2px;
+      animation: juaninBounce 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes juaninBounce {
+      from { transform: translateY(0) rotate(2deg); }
+      to { transform: translateY(-6px) rotate(-2deg); }
+    }
+
+    .juanin-talking #juanin-jaw {
+      animation: puppetTalk 0.36s infinite alternate;
+      transform-origin: 70px 98px;
+    }
+
+    /* Globo de diálogo en Juanín */
+    #juanin-bubble {
+      position: absolute;
+      top: -54px;
+      right: 6px;
+      background: #FFF;
+      color: var(--ink-black);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      line-height: 1.15;
+      padding: 8px 11px;
+      border: 3px solid var(--ink-black);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 32;
+    }
+
+    #juanin-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      right: 34px;
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: var(--ink-black) transparent;
+    }
+
+    #juanin-bubble.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* --- CALCETÍN CON ROMBOS MAN --- */
+    #calcetin-wrapper {
+      position: absolute;
+      top: 204px;
+      right: -140px;
+      width: 90px;
+      height: 136px;
+      z-index: 42;
+      pointer-events: none;
+      filter: drop-shadow(3px 5px 5px var(--felt-shadow));
+      transition: right 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #calcetin-wrapper.fly-in {
+      right: 2.5%;
+      animation: heroHover 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroHover {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    /* ==========================================================================
+       6. MESA DEL NOTICIERO + TARJETAS GRÁFICAS (CON DOCK Y PULSO LLAMATIVO)
+       ========================================================================== */
+    .news-desk {
+      position: absolute;
+      bottom: 12.2%;
+      left: -2%;
+      width: 104%;
+      height: 16.5%;
+      background: linear-gradient(180deg, var(--desk-orange) 0%, #C8520A 32%, var(--desk-brown) 33%, #6B361A 100%);
+      border-top: 4px solid var(--ink-black);
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.3);
+      z-index: 22;
+    }
+
+    .news-desk::before {
+      content: '';
+      position: absolute;
+      top: 26%;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--studio-yellow);
+      border-top: 2px solid var(--ink-black);
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    /* Contenedor de tarjetas de Fecha, Hora y Lugar (estado inicial arriba) */
+    #news-graphics-overlay {
+      position: absolute;
+      top: 194px;
+      left: 4%;
+      right: 25%;
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ESTADO ACOPLADO AL ESCRITORIO (DEBAJO DE LOS PERSONAJES Y SOBRE EL CINTILLO) */
+    #news-graphics-overlay.docked {
+      top: auto;
+      bottom: calc(12.2% + 6px);
+      left: 2.5%;
+      right: 2.5%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 5px;
+      z-index: 46;
+    }
+
+    .tv-card {
+      position: relative;
+      background: #FFFDF7;
+      border: 3.5px solid var(--ink-black);
+      border-radius: 6px;
+      padding: 7px 11px;
+      box-shadow: 5px 5px 0 var(--ink-black);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-115%) skewX(-6deg);
+      /* Transición acelerada (0.78s) */
+      transition:
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        padding 0.6s ease,
+        box-shadow 0.6s ease;
+    }
+
+    .tv-card.visible {
+      opacity: 1;
+      transform: translateX(0) skewX(0deg);
+    }
+
+    /* Estilo compacto + PULSO LLAMATIVO al estar en la zona del escritorio */
+    #news-graphics-overlay.docked .tv-card {
+      padding: 4px 7px;
+      border-width: 2.5px;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      border-radius: 5px;
+      animation: deskCardPulse 1.35s ease-in-out infinite alternate;
+    }
+
+    #news-graphics-overlay.docked #card-date {
+      flex: 1 1 48%;
+      animation-delay: 0s;
+    }
+
+    #news-graphics-overlay.docked #card-time {
+      flex: 1 1 48%;
+      animation-delay: 0.25s;
+    }
+
+    #news-graphics-overlay.docked #card-place {
+      flex: 1 1 100%;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes deskCardPulse {
+      0% {
+        transform: scale(1);
+        background-color: #FFFDF7;
+        box-shadow: 3px 3px 0 var(--ink-black);
+      }
+      100% {
+        transform: scale(1.028);
+        background-color: #FFF5C0;
+        box-shadow: 4px 4px 0 var(--studio-red), 0 0 12px rgba(247, 209, 23, 0.85);
+      }
+    }
+
+    #news-graphics-overlay.docked .card-tag {
+      font-size: 0.56rem;
+      padding: 1px 5px;
+      margin-bottom: 1px;
+      border-width: 1.5px;
+    }
+
+    #news-graphics-overlay.docked .card-value {
+      font-size: clamp(0.72rem, 3.3cqw, 0.86rem);
+      line-height: 1.1;
+    }
+
+    /* Barrido de color estilo gráfico televisivo (más ágil) */
+    .tv-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--studio-yellow), var(--studio-red), transparent);
+      opacity: 0.75;
+    }
+
+    .tv-card.visible::after {
+      animation: colorSweep 0.95s ease-out forwards;
+    }
+
+    @keyframes colorSweep {
+      0% { left: -100%; }
+      100% { left: 120%; }
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-family: var(--font-main);
+      font-size: 0.65rem;
+      letter-spacing: 0.7px;
+      padding: 2px 7px;
+      color: #FFF;
+      background: var(--studio-blue);
+      border: 2px solid var(--ink-black);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .card-tag.red { background: var(--studio-red); }
+    .card-tag.teal { background: var(--studio-teal); }
+
+    .card-value {
+      font-family: var(--font-main);
+      font-size: clamp(0.85rem, 4.1cqw, 1.05rem);
+      color: var(--ink-black);
+      line-height: 1.15;
+    }
+
+    /* ==========================================================================
+       TARJETA FINAL CENTRADA EN PANTALLA ("CONFIRMA TU ASISTENCIA")
+       ========================================================================== */
+    #closing-overlay {
+      position: absolute;
+      top: 194px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 16px;
+      z-index: 48;
+      pointer-events: none;
+    }
+
+    #closing-card {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      background: var(--studio-yellow);
+      border: 4px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: center;
+      box-shadow: 6px 6px 0 var(--ink-black);
+      opacity: 0;
+      transform: scale(0.72);
+      pointer-events: none;
+      transition: all 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #closing-card.visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .closing-title {
+      font-family: var(--font-main);
+      font-size: clamp(1.02rem, 4.6cqw, 1.26rem);
+      color: var(--studio-red);
+      text-shadow: 1.5px 1.5px 0 var(--ink-black);
+      margin-bottom: 4px;
+    }
+
+    .closing-sub {
+      font-family: var(--font-main);
+      font-size: 0.82rem;
+      color: var(--ink-black);
+      margin-bottom: 10px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .btn-31 {
+      font-family: var(--font-main);
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border: 3px solid var(--ink-black);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink-black);
+      transition: transform 0.1s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-31:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink-black);
+    }
+
+    .btn-confirm {
+      background: #25D366;
+      color: #FFF;
+      text-shadow: 1px 1px 0 var(--ink-black);
+    }
+
+    .btn-replay {
+      background: #FFF;
+      color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       7. CINTILLO INFERIOR DESLIZANTE (GRANDE Y LLAMATIVO)
+       ========================================================================== */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 12.2%;
+      background: var(--ink-black);
+      border-top: 5px solid var(--studio-yellow);
+      box-shadow: 0 -4px 0 var(--studio-red), 0 -7px 0 var(--ink-black);
+      display: flex;
+      align-items: center;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .ticker-badge {
+      position: relative;
+      background: var(--studio-red);
+      color: #FFF;
+      font-family: var(--font-main);
+      font-size: clamp(0.88rem, 3.9cqw, 1.05rem);
+      height: 100%;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-right: 4px solid var(--studio-yellow);
+      z-index: 3;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 1.5px 1.5px 0 var(--ink-black);
+    }
+
+    .ticker-badge-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--studio-yellow);
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-black);
+      animation: blinkDot 0.65s infinite alternate;
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      animation: tickerSlide 48s linear infinite;
+    }
+
+    .ticker-text {
+      font-family: var(--font-main);
+      font-size: clamp(1.25rem, 5.8cqw, 1.55rem);
+      color: var(--studio-yellow);
+      letter-spacing: 0.7px;
+      padding-right: 48px;
+      text-shadow: 2px 2px 0 #000;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ticker-pill {
+      background: var(--studio-red);
+      color: #FFF;
+      font-size: 0.85em;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 2px solid var(--studio-yellow);
+    }
+
+    .ticker-pill.teal {
+      background: var(--studio-teal);
+    }
+
+    .ticker-end-cap {
+      position: relative;
+      height: 100%;
+      padding: 0 10px;
+      background: var(--studio-yellow);
+      color: var(--ink-black);
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 4px solid var(--studio-red);
+      z-index: 3;
+      flex-shrink: 0;
+    }
+
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       8. CAPA DE FIESTA: GLOBOS, CONFETI Y SERPENTINAS
+       ========================================================================== */
+    #party-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -80px;
+      width: 34px;
+      height: 42px;
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+      border: 2.5px solid var(--ink-black);
+      box-shadow: inset -5px -5px 0 rgba(0,0,0,0.18), inset 5px 5px 0 rgba(255,255,255,0.45);
+      animation: floatUp linear forwards;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 2px;
+      height: 24px;
+      background: var(--ink-black);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-6deg); opacity: 0.95; }
+      50% { transform: translateY(-55vh) rotate(7deg); }
+      100% { transform: translateY(-115vh) rotate(-5deg); opacity: 0.85; }
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid var(--ink-black);
+      animation: confettiFall linear forwards;
+    }
+
+    .streamer {
+      position: absolute;
+      top: -35px;
+      width: 7px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink-black);
+      animation: streamerTwirl linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    @keyframes streamerTwirl {
+      0% { transform: translateY(0) rotateX(0deg) rotateZ(0deg); }
+      100% { transform: translateY(110vh) rotateX(540deg) rotateZ(360deg); }
+    }
+
+    /* Toast de confirmación visual al presionar Confirmar Asistencia */
+    #rsvp-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 85;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #rsvp-modal.active {
+      display: flex;
+    }
+
+    .rsvp-box {
+      background: var(--bg-warm);
+      border: 4px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 6px 6px 0 var(--studio-red);
+      max-width: 310px;
+    }
+
+    .rsvp-box h3 {
+      font-family: var(--font-main);
+      color: var(--studio-red);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .rsvp-box p {
+      font-size: 0.92rem;
+      color: var(--ink-black);
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tv-frame">
+    <!-- Efecto CRT / TV retro -->
+    <div class="tv-scanlines"></div>
+
+    <!-- Letrero fijo TODAVÍA MÁS GRANDE y protagónico -->
+    <div id="event-banner">
+      <span class="banner-star">★</span>
+      <div class="banner-text-stack">
+        <span class="banner-name">ETHAN KAREV</span>
+        <span class="banner-subline">¡CELEBRA SU CUMPLE!</span>
+      </div>
+      <span class="banner-badge-7">7 AÑOS</span>
+      <span class="banner-star">★</span>
+    </div>
+
+    <!-- ====================================================================
+         1. PANTALLA INICIAL (BARRAS DE COLORES + NOTICIA DE ÚLTIMO MINUTO)
+         ==================================================================== -->
+    <div id="intro-screen" title="Toca para iniciar la transmisión">
+      <div class="color-bars-top">
+        <div class="bar-1"></div><div class="bar-2"></div><div class="bar-3"></div>
+        <div class="bar-4"></div><div class="bar-5"></div><div class="bar-6"></div><div class="bar-7"></div>
+      </div>
+      <div class="color-bars-mid">
+        <div class="bar-7"></div><div class="bar-1"></div><div class="bar-5"></div>
+        <div class="bar-1"></div><div class="bar-3"></div><div class="bar-1"></div><div class="bar-1"></div>
+      </div>
+      <div class="color-bars-bottom">
+        <div style="background:#0A192F;"></div>
+        <div style="background:#FFFFFF;"></div>
+        <div style="background:#3B0A45;"></div>
+        <div style="background:#1A1A1A;"></div>
+        <div style="background:#000000;"></div>
+      </div>
+      <div class="intro-overlay">
+        <div class="breaking-banner">
+          <h1>¡NOTICIA DE ÚLTIMO MINUTO!</h1>
+        </div>
+        <div class="tap-hint">📺 TOCA PARA ENTRAR AL AIRE</div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         2. ESCENA PRINCIPAL: ESTUDIO DE 31 MINUTOS
+         ==================================================================== -->
+    <div id="studio-scene">
+      <!-- Fondo de ciudad de cartón -->
+      <div class="city-skyline">
+        <div class="building b-1"></div>
+        <div class="building b-2"></div>
+        <div class="building b-3"></div>
+        <div class="building b-4"></div>
+        <div class="building b-5"></div>
+      </div>
+
+      <!-- Paredes y pilares del estudio -->
+      <div class="studio-wall-back">
+        <div class="window-pillar-left"></div>
+        <div class="window-pillar-right"></div>
+        <div class="al-aire-sign">AL AIRE</div>
+      </div>
+
+      <!-- HUD Superior: Logo oficial 31 Minutos más grande + EN VIVO -->
+      <div class="news-hud-top">
+        <div class="logo-31-box">
+          <svg viewBox="0 0 140 105" width="100%" height="auto" aria-label="Logo 31 Minutos">
+            <path d="M22 18 H62 C74 18 80 26 80 35 C80 42 75 47 69 49 C76 51 81 57 81 65 C81 75 73 82 61 82 H22" 
+                  fill="none" stroke="#1A1A1A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 18 H62 C74 18 80 26 80 35 C80 42 75 47 69 49 C76 51 81 57 81 65 C81 75 73 82 61 82 H22" 
+                  fill="none" stroke="#F7D117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="22" y1="49" x2="62" y2="49" stroke="#1A1A1A" stroke-width="15" stroke-linecap="round"/>
+            <line x1="22" y1="49" x2="62" y2="49" stroke="#F7D117" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="18" r="6.5" fill="#FFF"/><circle cx="22" cy="18" r="3" fill="#1A1A1A"/>
+            <circle cx="22" cy="49" r="6.5" fill="#FFF"/><circle cx="22" cy="49" r="3" fill="#1A1A1A"/>
+            <circle cx="22" cy="82" r="6.5" fill="#FFF"/><circle cx="22" cy="82" r="3" fill="#1A1A1A"/>
+            <path d="M100 20 H108 C116 20 120 26 120 35 V82" 
+                  fill="none" stroke="#1A1A1A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 20 H108 C116 20 120 26 120 35 V82" 
+                  fill="none" stroke="#F7D117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="100" cy="20" r="6.5" fill="#FFF"/><circle cx="100" cy="20" r="3" fill="#1A1A1A"/>
+            <text x="70" y="102" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" fill="#1A1A1A" letter-spacing="1.5">MINUTOS</text>
+          </svg>
+        </div>
+
+        <div class="live-badge-group">
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span>EN VIVO</span>
+          </div>
+          <div class="clock-pill" id="studio-clock">14:30:00</div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           3. TARJETAS DE INFORMACIÓN DEL EVENTO (SE ACOPLAN Y PULSAN EN EL ESCRITORIO)
+           ================================================================== -->
+      <div id="news-graphics-overlay">
+        <div class="tv-card" id="card-date">
+          <span class="card-tag red">📅 FECHA DEL EVENTO</span>
+          <div class="card-value">6 DE DICIEMBRE</div>
+        </div>
+
+        <div class="tv-card" id="card-time">
+          <span class="card-tag">⏰ HORA DE TRANSMISIÓN</span>
+          <div class="card-value">2:30 PM (¡PUNTUALITO!)</div>
+        </div>
+
+        <div class="tv-card" id="card-place">
+          <span class="card-tag teal">📍 LUGAR DE LA FIESTA</span>
+          <div class="card-value">ANDADOR MELÓN #33, SUMIDERO</div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           TARJETA FINAL CENTRADA EN PANTALLA
+           ================================================================== -->
+      <div id="closing-overlay">
+        <div id="closing-card">
+          <div class="closing-title">🎉 ¡HASTA EL PRÓXIMO CUMPLEAÑOS! 🎉</div>
+          <div class="closing-sub">¡No te quedes fuera de este tremendo fiestón!</div>
+          <div class="action-buttons">
+            <button class="btn-31 btn-confirm" id="btn-confirm">✅ CONFIRMA TU ASISTENCIA</button>
+            <button class="btn-31 btn-replay" id="btn-replay">🔄 VER DE NUEVO</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           4. ESCENARIO DE TÍTERES (TULIO, BODOQUE, JUANÍN)
+           ================================================================== -->
+      <div class="puppets-stage">
+        <!-- TULIO TRIVIÑO -->
+        <div id="tulio-wrapper">
+          <svg viewBox="0 0 200 260" width="100%" height="100%" aria-label="Tulio Triviño">
+            <defs>
+              <pattern id="tulioStripes" width="20" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+                <rect width="20" height="14" fill="#D5CBB8"/>
+                <rect y="0" width="20" height="3" fill="#5C4D3C"/>
+                <rect y="5" width="20" height="2.5" fill="#8C3B2B"/>
+                <rect y="10" width="20" height="2" fill="#3B594A"/>
+              </pattern>
+            </defs>
+
+            <path d="M25 255 L38 175 Q65 162 100 162 Q135 162 162 175 L175 255 Z" fill="#B59472" stroke="#1A1A1A" stroke-width="3.5"/>
+            <polygon points="75,163 125,163 112,225 88,225" fill="#F4C2C2" stroke="#1A1A1A" stroke-width="2.5"/>
+            <polygon points="75,163 54,195 82,215 88,185" fill="#A38260" stroke="#1A1A1A" stroke-width="2.5"/>
+            <polygon points="125,163 146,195 118,215 112,185" fill="#A38260" stroke="#1A1A1A" stroke-width="2.5"/>
+            <polygon points="94,174 106,174 110,235 100,248 90,235" fill="#E86A17" stroke="#1A1A1A" stroke-width="2.5"/>
+            <polygon points="92,165 108,165 105,176 95,176" fill="#D35400" stroke="#1A1A1A" stroke-width="2"/>
+
+            <rect x="78" y="100" width="44" height="72" rx="14" fill="#DDD3C0" stroke="#1A1A1A" stroke-width="3"/>
+            <line x1="88" y1="105" x2="88" y2="168" stroke="#B8AD98" stroke-width="2"/>
+            <line x1="100" y1="105" x2="100" y2="168" stroke="#B8AD98" stroke-width="2"/>
+            <line x1="112" y1="105" x2="112" y2="168" stroke="#B8AD98" stroke-width="2"/>
+
+            <ellipse cx="62" cy="64" rx="14" ry="17" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="3"/>
+            <ellipse cx="138" cy="64" rx="14" ry="17" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="3"/>
+
+            <path d="M68 58 C68 22 132 22 132 58 L134 95 C134 112 66 112 66 95 Z" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="3.5"/>
+            <path d="M76 48 C76 32 124 32 124 48 L126 84 C126 92 74 92 74 84 Z" fill="#E6DEC8" stroke="#9C917D" stroke-width="1.5"/>
+
+            <circle cx="88" cy="48" r="9.5" fill="#F2C94C" stroke="#1A1A1A" stroke-width="2.5"/>
+            <circle cx="86" cy="46" r="1.5" fill="#1A1A1A"/><circle cx="90" cy="46" r="1.5" fill="#1A1A1A"/>
+            <circle cx="86" cy="50" r="1.5" fill="#1A1A1A"/><circle cx="90" cy="50" r="1.5" fill="#1A1A1A"/>
+
+            <circle cx="113" cy="48" r="9.5" fill="#F2C94C" stroke="#1A1A1A" stroke-width="2.5"/>
+            <circle cx="111" cy="46" r="1.5" fill="#1A1A1A"/><circle cx="115" cy="46" r="1.5" fill="#1A1A1A"/>
+            <circle cx="111" cy="50" r="1.5" fill="#1A1A1A"/><circle cx="115" cy="50" r="1.5" fill="#1A1A1A"/>
+
+            <path d="M74 86 Q100 94 126 86 Q122 106 100 106 Q78 106 74 86 Z" fill="#C0292B" stroke="#1A1A1A" stroke-width="2.5"/>
+            <ellipse cx="100" cy="94" rx="8" ry="6" fill="#1A1A1A"/>
+
+            <g id="tulio-jaw">
+              <path d="M73 87 Q100 105 127 87 Q122 112 100 112 Q78 112 73 87 Z" fill="#DDD3C0" stroke="#1A1A1A" stroke-width="3"/>
+              <path d="M77 88 Q100 102 123 88" fill="none" stroke="#C0292B" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+
+            <g transform="translate(68, 195) rotate(-12)">
+              <rect x="0" y="6" width="44" height="32" rx="14" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="2.5"/>
+              <rect x="34" y="0" width="18" height="10" rx="5" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="2"/>
+              <rect x="36" y="11" width="20" height="10" rx="5" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="2"/>
+              <rect x="34" y="22" width="18" height="10" rx="5" fill="url(#tulioStripes)" stroke="#1A1A1A" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- JUAN CARLOS BODOQUE -->
+        <div id="bodoque-wrapper">
+          <svg viewBox="0 0 160 265" width="100%" height="100%" aria-label="Juan Carlos Bodoque">
+            <defs>
+              <pattern id="bodoqueStripes" width="16" height="12" patternUnits="userSpaceOnUse">
+                <rect width="16" height="6" fill="#1A1A1A"/>
+                <rect y="6" width="16" height="6" fill="#F2EFE9"/>
+              </pattern>
+            </defs>
+
+            <path d="M26 260 L36 178 Q80 168 124 178 L134 260 Z" fill="url(#bodoqueStripes)" stroke="#1A1A1A" stroke-width="3.5"/>
+            <rect x="56" y="160" width="48" height="22" rx="8" fill="url(#bodoqueStripes)" stroke="#1A1A1A" stroke-width="3"/>
+
+            <path d="M58 95 L48 16 C47 6 65 4 68 16 L76 92 Z" fill="#D91E2A" stroke="#1A1A1A" stroke-width="3.5"/>
+            <path d="M84 92 L92 14 C95 2 113 4 111 16 L100 95 Z" fill="#D91E2A" stroke="#1A1A1A" stroke-width="3.5"/>
+
+            <path d="M44 115 C44 82 116 82 116 115 C118 145 106 164 80 164 C54 164 42 145 44 115 Z" fill="#E3222E" stroke="#1A1A1A" stroke-width="3.5"/>
+
+            <circle cx="71" cy="112" r="8.5" fill="#FFF" stroke="#1A1A1A" stroke-width="2"/>
+            <circle cx="73" cy="112" r="3.2" fill="#1A1A1A"/>
+            <circle cx="89" cy="112" r="8.5" fill="#FFF" stroke="#1A1A1A" stroke-width="2"/>
+            <circle cx="87" cy="112" r="3.2" fill="#1A1A1A"/>
+
+            <ellipse cx="80" cy="126" rx="7" ry="5" fill="#F39C12" stroke="#1A1A1A" stroke-width="2"/>
+
+            <path d="M54 136 Q80 144 106 136 Q100 156 80 156 Q60 156 54 136 Z" fill="#F7D117" stroke="#1A1A1A" stroke-width="2.5"/>
+
+            <g id="bodoque-jaw">
+              <path d="M54 138 Q80 154 106 138 Q100 162 80 162 Q60 162 54 138 Z" fill="#C91A25" stroke="#1A1A1A" stroke-width="3"/>
+              <path d="M58 139 Q80 151 102 139" fill="none" stroke="#F7D117" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <g transform="translate(106, 178) rotate(12)">
+              <rect x="6" y="18" width="9" height="42" rx="3" fill="#2C3E50" stroke="#1A1A1A" stroke-width="2.5"/>
+              <circle cx="10.5" cy="14" r="12" fill="#555" stroke="#1A1A1A" stroke-width="2.5"/>
+              <rect x="1" y="24" width="19" height="16" rx="2" fill="#F7D117" stroke="#1A1A1A" stroke-width="2"/>
+              <text x="10.5" y="36" text-anchor="middle" font-family="Arial Black" font-size="10" fill="#1A1A1A">31</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- JUANÍN JUAN HARRY (CON EL GLOBO DE DIÁLOGO) -->
+        <div id="juanin-wrapper">
+          <div id="juanin-bubble">¡Están todos invitados!</div>
+          <svg viewBox="0 0 140 190" width="100%" height="100%" aria-label="Juanín Juan Harry">
+            <path d="M25 188 L35 125 Q70 115 105 125 L115 188 Z" fill="#7D4E2D" stroke="#1A1A1A" stroke-width="3"/>
+            <circle cx="70" cy="82" r="42" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="3"/>
+            <path d="M26 82 C26 24 114 24 114 82" fill="none" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+            <rect x="18" y="62" width="16" height="36" rx="8" fill="#E86A17" stroke="#1A1A1A" stroke-width="2.5"/>
+            <rect x="106" y="62" width="16" height="36" rx="8" fill="#E86A17" stroke="#1A1A1A" stroke-width="2.5"/>
+            <path d="M44 96 Q70 106 96 96 Q90 112 70 112 Q50 112 44 96 Z" fill="#D9232E" stroke="#1A1A1A" stroke-width="2.5"/>
+            <g id="juanin-jaw">
+              <path d="M45 97 Q70 109 95 97 Q89 116 70 116 Q51 116 45 97 Z" fill="#F7F7F7" stroke="#1A1A1A" stroke-width="2.5"/>
+              <path d="M48 98 Q70 107 92 98" fill="none" stroke="#D9232E" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="M26 92 Q42 114 62 112" fill="none" stroke="#1A1A1A" stroke-width="3"/>
+            <circle cx="64" cy="112" r="5" fill="#1A1A1A"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           5. CALCETÍN CON ROMBOS MAN
+           ================================================================== -->
+      <div id="calcetin-wrapper">
+        <svg viewBox="0 0 200 305" width="100%" height="100%" aria-label="Calcetín con Rombos Man">
+          <defs>
+            <path id="calcSilueta" d="M48 292 L36 142 C34 112 42 92 52 74 C48 48 66 22 100 18 C128 15 152 28 158 56 C164 78 166 100 156 110 C146 118 130 108 128 94 C126 122 128 142 134 168 L154 288 Z"/>
+            <clipPath id="calcClip"><use href="#calcSilueta"/></clipPath>
+          </defs>
+          <use href="#calcSilueta" fill="#141013" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+          <g clip-path="url(#calcClip)">
+            <polygon points="100,163 142,205 100,249 58,205" fill="#E8472B" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="48,200 84,236 48,272 12,236" fill="#0F9D5A" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="140,230 178,268 140,306 102,268" fill="#0F9D5A" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="none" stroke="#EFEAA0" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round">
+              <polygon points="98,150 152,206 98,264 44,206"/>
+              <polyline points="152,206 196,252"/>
+              <polyline points="98,264 56,310"/>
+              <polyline points="44,206 8,168"/>
+            </g>
+          </g>
+          <use href="#calcSilueta" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M72 38 C86 27 112 25 130 35" fill="none" stroke="#4A3A43" stroke-width="4" stroke-linecap="round"/>
+          <g transform="rotate(-6 90 66)">
+            <ellipse cx="64" cy="71" rx="23" ry="16" fill="#C8924F" stroke="#1A1A1A" stroke-width="2.5"/>
+            <ellipse cx="116" cy="67" rx="23" ry="16" fill="#C8924F" stroke="#1A1A1A" stroke-width="2.5"/>
+            <ellipse cx="62" cy="66" rx="22" ry="15" fill="#F2EEA3" stroke="#1A1A1A" stroke-width="2.5"/>
+            <ellipse cx="114" cy="62" rx="22" ry="15" fill="#F2EEA3" stroke="#1A1A1A" stroke-width="2.5"/>
+            <ellipse cx="62" cy="67" rx="16" ry="10" fill="#5E2F5E" stroke="#1A1A1A" stroke-width="2"/>
+            <ellipse cx="114" cy="63" rx="16" ry="10" fill="#5E2F5E" stroke="#1A1A1A" stroke-width="2"/>
+            <rect x="82" y="62" width="14" height="6" rx="3" fill="#F2EEA3" stroke="#1A1A1A" stroke-width="2"/>
+            <ellipse cx="55" cy="63" rx="4" ry="2.4" fill="#fff" opacity="0.45"/>
+            <ellipse cx="107" cy="59" rx="4" ry="2.4" fill="#fff" opacity="0.45"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ==================================================================
+           6. MESA DEL ESTUDIO Y CINTILLO INFERIOR GRANDE
+           ================================================================== -->
+      <div class="news-desk"></div>
+
+      <div class="ticker-wrap">
+        <div class="ticker-badge">
+          <span class="ticker-badge-dot"></span>
+          <span>ÚLTIMO MINUTO</span>
+        </div>
+        <div class="ticker-track">
+          <span class="ticker-text">
+            ★ <span class="ticker-pill">¡EXTRA!</span> ¡ETHAN KAREV CUMPLE 7 AÑOS! ★ GRAN CELEBRACIÓN ESTE <span class="ticker-pill teal">6 DE DICIEMBRE</span> A LAS 2:30 PM ★ EN ANDADOR MELÓN #33, SUMIDERO ★ ¡NO FALTES, PO! ★
+          </span>
+          <span class="ticker-text">
+            ★ <span class="ticker-pill">¡EXTRA!</span> ¡ETHAN KAREV CUMPLE 7 AÑOS! ★ GRAN CELEBRACIÓN ESTE <span class="ticker-pill teal">6 DE DICIEMBRE</span> A LAS 2:30 PM ★ EN ANDADOR MELÓN #33, SUMIDERO ★ ¡NO FALTES, PO! ★
+          </span>
+        </div>
+        <div class="ticker-end-cap">📺 31</div>
+      </div>
+
+      <!-- ==================================================================
+           7. CAPA DE GLOBOS, CONFETI Y SERPENTINAS
+           ================================================================== -->
+      <div id="party-layer"></div>
+
+      <!-- Modal divertido al confirmar asistencia -->
+      <div id="rsvp-modal">
+        <div class="rsvp-box">
+          <h3>¡DESPACHO CONFIRMADO!</h3>
+          <p>¡Tulio, Bodoque y Juanín ya anotaron tu asistencia al cumple #7 de ETHAN KAREV! ¡Nos vemos el 6 de Diciembre!</p>
+          <button class="btn-31 btn-confirm" id="btn-close-modal">¡BACÁN, AHÍ ESTARÉ!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       8. LÓGICA DE SECUENCIA DE ANIMACIONES Y CONTROLES (JS PURO)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // Referencias del DOM
+      const introScreen = document.getElementById('intro-screen');
+      const eventBanner = document.getElementById('event-banner');
+      const tulio = document.getElementById('tulio-wrapper');
+      const bodoque = document.getElementById('bodoque-wrapper');
+      const juanin = document.getElementById('juanin-wrapper');
+      const juaninBubble = document.getElementById('juanin-bubble');
+      const calcetin = document.getElementById('calcetin-wrapper');
+
+      const graphicsOverlay = document.getElementById('news-graphics-overlay');
+      const cardDate = document.getElementById('card-date');
+      const cardTime = document.getElementById('card-time');
+      const cardPlace = document.getElementById('card-place');
+      const closingCard = document.getElementById('closing-card');
+
+      const partyLayer = document.getElementById('party-layer');
+      const btnConfirm = document.getElementById('btn-confirm');
+      const btnReplay = document.getElementById('btn-replay');
+      const rsvpModal = document.getElementById('rsvp-modal');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+      const clockEl = document.getElementById('studio-clock');
+
+      let sequenceTimers = [];
+      let partyInterval = null;
+      let started = false;
+
+      // Reloj en vivo simulado del estudio
+      let seconds = 0;
+      setInterval(() => {
+        seconds++;
+        const s = String(seconds % 60).padStart(2, '0');
+        const m = String(30 + Math.floor(seconds / 60) % 30).padStart(2, '0');
+        clockEl.textContent = `14:${m}:${s}`;
+      }, 1000);
+
+      // Generador continuo de globos, confeti y serpentinas
+      const partyColors = ['#D9232E', '#F7D117', '#00AEC6', '#2ECC71', '#E86A17', '#9B59B6'];
+
+      function spawnPartyElements() {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = (5 + Math.random() * 85) + '%';
+        balloon.style.backgroundColor = partyColors[Math.floor(Math.random() * partyColors.length)];
+        const bDur = 9 + Math.random() * 4;
+        balloon.style.animationDuration = bDur + 's';
+        partyLayer.appendChild(balloon);
+        setTimeout(() => balloon.remove(), bDur * 1000);
+
+        for (let i = 0; i < 2; i++) {
+          const conf = document.createElement('div');
+          conf.className = 'confetti';
+          conf.style.left = (Math.random() * 96) + '%';
+          conf.style.backgroundColor = partyColors[Math.floor(Math.random() * partyColors.length)];
+          conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          const cDur = 5.5 + Math.random() * 3;
+          conf.style.animationDuration = cDur + 's';
+          partyLayer.appendChild(conf);
+          setTimeout(() => conf.remove(), cDur * 1000);
+        }
+
+        const streamer = document.createElement('div');
+        streamer.className = 'streamer';
+        streamer.style.left = (Math.random() * 95) + '%';
+        streamer.style.backgroundColor = partyColors[Math.floor(Math.random() * partyColors.length)];
+        const sDur = 6 + Math.random() * 3;
+        streamer.style.animationDuration = sDur + 's';
+        partyLayer.appendChild(streamer);
+        setTimeout(() => streamer.remove(), sDur * 1000);
+      }
+
+      function startPartyLoop() {
+        if (partyInterval) clearInterval(partyInterval);
+        spawnPartyElements();
+        spawnPartyElements();
+        partyInterval = setInterval(spawnPartyElements, 1200);
+      }
+
+      // Limpiar temporizadores y reiniciar clases
+      function resetScene() {
+        sequenceTimers.forEach(t => clearTimeout(t));
+        sequenceTimers = [];
+        started = false;
+
+        introScreen.classList.remove('hidden');
+        eventBanner.classList.remove('show');
+        tulio.className = '';
+        bodoque.className = '';
+        juanin.className = '';
+        juaninBubble.classList.remove('show');
+        calcetin.classList.remove('fly-in');
+
+        graphicsOverlay.classList.remove('docked');
+        cardDate.classList.remove('visible');
+        cardTime.classList.remove('visible');
+        cardPlace.classList.remove('visible');
+        closingCard.classList.remove('visible');
+      }
+
+      function at(ms, fn) { sequenceTimers.push(setTimeout(fn, ms)); }
+
+      function startBroadcast() {
+        if (started) return;
+        started = true;
+
+        introScreen.classList.add('hidden');
+        eventBanner.classList.add('show');
+        startPartyLoop();
+
+        // Tulio entra con rebote y habla
+        at(850, () => tulio.classList.add('enter', 'talking'));
+        at(2350, () => { tulio.classList.remove('enter'); tulio.classList.add('idle'); });
+
+        // Bodoque entra corriendo; Juanín asoma y dice "¡Están todos invitados!"
+        at(3500, () => bodoque.classList.add('run-in', 'bodoque-talking'));
+        at(5000, () => {
+          bodoque.classList.remove('run-in');
+          bodoque.classList.add('shiver');
+          juanin.classList.add('peek', 'juanin-talking');
+          juaninBubble.classList.add('show');
+        });
+        at(8400, () => {
+          bodoque.classList.remove('bodoque-talking');
+          juanin.classList.remove('juanin-talking');
+        });
+
+        // Calcetín con Rombos Man llega volando
+        at(5800, () => calcetin.classList.add('fly-in'));
+
+        // Gráficos del evento (transiciones aceleradas: cada 1.55s)
+        at(7200,  () => cardDate.classList.add('visible'));
+        at(8750,  () => cardTime.classList.add('visible'));
+        at(10300, () => cardPlace.classList.add('visible'));
+
+        // Se deslizan al escritorio (donde empiezan a pulsar) y aparece el cuadro final centrado
+        at(12600, () => {
+          graphicsOverlay.classList.add('docked');
+        });
+
+        at(13200, () => {
+          closingCard.classList.add('visible');
+        });
+
+        at(14600, () => tulio.classList.remove('talking'));
+      }
+
+      // Auto-avance tras 3 segundos o al tocar la pantalla inicial
+      let autoStartTimer = setTimeout(startBroadcast, 3000);
+
+      introScreen.addEventListener('click', () => {
+        clearTimeout(autoStartTimer);
+        startBroadcast();
+      });
+
+      // Botón "Ver de nuevo"
+      btnReplay.addEventListener('click', () => {
+        resetScene();
+        autoStartTimer = setTimeout(startBroadcast, 3000);
+      });
+
+      // Botón "Confirma tu asistencia"
+      btnConfirm.addEventListener('click', () => {
+        for (let i = 0; i < 6; i++) spawnPartyElements();
+        rsvpModal.classList.add('active');
+      });
+
+      btnCloseModal.addEventListener('click', () => {
+        rsvpModal.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>
